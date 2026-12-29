@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "node tests/e2e.mjs",
-    "balance": "tsx tools/balance.ts"
+    "balance": "tsx tools/balance.ts",
+    "admin": "node dist/server/admin.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
@@ -36,6 +37,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
     "tsx": "^4.23.18",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",

@@ -48,8 +48,8 @@ export const CATEGORIES: Record<WeaponCategory, { name: string; min: number; max
   hache: { name: 'Hache', min: 11, max: 14, speed: 0.85, reach: 1.7, trait: 'perce', traitText: 'Ignore l’armure et la moitié des blocages' },
   trident: { name: 'Trident', min: 8, max: 12, speed: 0.98, reach: 2.5, trait: 'saigne', traitText: '16 % de chances de faire saigner' },
   lance: { name: 'Lance', min: 8, max: 12, speed: 0.98, reach: 2.9, trait: 'allonge', traitText: 'La plus longue portée' },
-  dagues: { name: 'Dagues jumelles', min: 6, max: 8, speed: 1.42, reach: 1.35, trait: 'critique', traitText: '+6 % de coups critiques', pair: true },
-  sicas: { name: 'Sicas jumelles', min: 6, max: 10, speed: 1.16, reach: 1.55, trait: 'saigne', traitText: '16 % de chances de faire saigner', pair: true },
+  dagues: { name: 'Dagues jumelles', min: 6, max: 8, speed: 1.42, reach: 1.5, trait: 'critique', traitText: '+6 % de coups critiques', pair: true },
+  sicas: { name: 'Sicas jumelles', min: 6, max: 10, speed: 1.15, reach: 1.55, trait: 'saigne', traitText: '16 % de chances de faire saigner', pair: true },
 };
 
 export interface Weapon { id: string; name: string; text: string; category: WeaponCategory; rarity: Rarity; level: number; min: number; max: number; price: number }

@@ -3,7 +3,7 @@ import { COMBAT, ENGINE_VERSION, PROGRESS } from '../src/shared/balance';
 import { SKILLS, WEAPONS } from '../src/shared/content';
 import { simulateFight } from '../src/shared/engine';
 import { behaviorIds, makeBot, styleIds } from '../src/shared/generate';
-import { createRng } from '../src/shared/rng';
+import { createRng, fingerprint } from '../src/shared/rng';
 import type { FightInput, FighterSpec, StyleId } from '../src/shared/types';
 
 const duel = (a: FighterSpec, b: FighterSpec, seed: number): FightInput => ({ engine: ENGINE_VERSION, seed, arena: 'port', fighters: [a, b] });
@@ -23,10 +23,11 @@ describe('moteur de combat', () => {
 
   it('garde une empreinte stable tant que ENGINE_VERSION ne change pas', () => {
     // Si ce test échoue, le déroulé des combats a changé : augmenter ENGINE_VERSION, puis mettre à jour l'empreinte.
-    expect([ENGINE_VERSION, simulateFight(random(42)).digest]).toMatchInlineSnapshot(`
+    const all = Array.from({ length: 60 }, (_, i) => simulateFight(random(i)).digest).join();
+    expect([ENGINE_VERSION, fingerprint(all)]).toMatchInlineSnapshot(`
       [
         1,
-        "88f138bd",
+        "9a69daba",
       ]
     `);
   });

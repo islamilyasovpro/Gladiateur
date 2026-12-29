@@ -12,7 +12,7 @@ export const COMBAT = {
   tickMs: 50,
   arenaLength: 14,
   startPositions: [2, 12] as [number, number],
-  minGap: 0.9,
+  minGap: 1.2,
   /** Au-delà, la foule s'impatiente : les dégâts montent pour forcer une fin. */
   feverAtMs: 75_000,
   feverDamagePerSecond: 0.035,
@@ -63,9 +63,9 @@ export interface StyleBalance {
 
 export const STYLE_BALANCE: Record<StyleId, StyleBalance> = {
   muraille: { hp: 1.1, damage: 0.815, speed: 0.92, move: 0.88, dodge: -0.03, armor: 0.06, block: 0.2, guardReduction: 0.22, weapons: ['glaive', 'masse'], signature: 'parade_centurion' },
-  retiaire: { hp: 1, damage: 1.09, speed: 1, move: 1.12, dodge: 0.05, armor: 0, block: 0, guardReduction: 0, weapons: ['trident', 'lance'], signature: 'filet' },
+  retiaire: { hp: 1, damage: 1.08, speed: 1, move: 1.12, dodge: 0.05, armor: 0, block: 0, guardReduction: 0, weapons: ['trident', 'lance'], signature: 'filet' },
   secutor: { hp: 1, damage: 0.94, speed: 1, move: 1, dodge: 0, armor: 0.08, block: 0.05, guardReduction: 0.1, weapons: ['glaive', 'hache'], signature: 'charge' },
-  dimachaerus: { hp: 0.96, damage: 1.14, speed: 1.12, move: 1.06, dodge: 0.03, armor: 0, block: 0, guardReduction: 0, weapons: ['dagues', 'sicas'], signature: 'danse' },
+  dimachaerus: { hp: 0.96, damage: 1.16, speed: 1.12, move: 1.06, dodge: 0.03, armor: 0, block: 0, guardReduction: 0, weapons: ['dagues', 'sicas'], signature: 'danse' },
 };
 
 /** Poids de l'IA. 1 est neutre : l'IA note chaque action possible puis garde la meilleure. */
