@@ -1,0 +1,15 @@
+# Essai local de la version de production : docker compose up --build, puis http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: laurier, POSTGRES_PASSWORD: laurier-local, POSTGRES_DB: laurier }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: [CMD, pg_isready, -U, laurier], interval: 3s, retries: 20 }
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://laurier:laurier-local@db:5432/laurier
+      COOKIE_INSECURE: '1' # local seulement : à retirer derrière HTTPS
+    ports: ['3000:3000']
+volumes: { db: {} }
